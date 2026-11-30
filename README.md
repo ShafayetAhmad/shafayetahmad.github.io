@@ -12,26 +12,28 @@ The site is built with [Jekyll](https://jekyllrb.com/) and published by GitHub P
 | --- | --- |
 | Homepage (intro, publications, projects, experience, education, awards, talks) | `_pages/about.md` |
 | News items, newest first | `_data/news.yml` |
-| Blog posts written on this site | `_posts/` |
-| Posts published on Medium (listed with the blog posts, linking out) | `_external_posts/` |
+| Research notes (the Research Notebook at `/notes/`) | `_posts/`, see [RESEARCH_NOTES.md](RESEARCH_NOTES.md) |
+| Articles published elsewhere, listed in the notebook with a link out | `_external_posts/` |
+| Notebook settings: content types, callouts, research areas | `_data/notebook.yml` |
 | Publication and talk entries shared across pages | `_includes/manuscript.html`, `_includes/nrips-talk.html` |
-| Other pages: research, publications, CV, software, blog | `_pages/` |
+| Other pages: research, publications, CV, software, notebook | `_pages/` |
 | Portrait | `images/shafayet-portrait.webp` |
 | Top navigation and sitemap links | `_data/navigation.yml` |
 | Site name, profile links and email | `_config.yml` |
 | Page styles | `_sass/layout/_academic-profile.scss` |
 
-### Writing a blog post
+### Writing a research note
 
-1. Copy `_drafts/post-template.md` to `_posts/YYYY-MM-DD-short-title.md`, for example `_posts/2026-12-01-reliable-ai-for-fire-engineering.md`. The date in the file name is the post's date.
-2. Set `title` and a one-sentence `summary` in the front matter, then write the post in Markdown below it. For a post first published somewhere else, add `original_url` and `original_source` (for example `Medium`); the post page then says where it first appeared.
-3. Put images in `images/blog/` and link them as `![Alt text](/images/blog/name.png)`.
+The Research Notebook is at `/notes/`. Each note is a Markdown file in `_posts/`, published at `/notes/<slug>/`.
 
-The post appears at `/blog/short-title/`. The homepage shows the 3 newest posts and `/blog/` lists them all, together with the Medium posts. Posts also go into the RSS feed at `/rss.xml`. To preview drafts locally, run `bundle exec jekyll serve --drafts`.
+```bash
+python3 scripts/new-note.py "Note title" --type paper-review   # creates an unpublished note
+bundle exec jekyll serve --unpublished --drafts                 # preview, including unpublished notes
+```
 
-To hide a post without deleting it, add `published: false` to its front matter. The file stays in the repo, but the post is not built. All posts are hidden at the moment. While no post is published, the homepage Blog section and the Blog link in the navigation are hidden too, and they come back when you publish a post. To preview hidden posts locally, run `bundle exec jekyll serve --unpublished`.
+A note is published only when its front matter says `published: true`. A note without that line is not published, and production builds refuse the preview flags. [RESEARCH_NOTES.md](RESEARCH_NOTES.md) explains the front matter, templates, callouts, wiki links, citations, search, the publication safeguards and how to convert notes from Obsidian.
 
-To list a post published elsewhere, add a file to `_external_posts/` with `title`, `date`, `external_url`, `source` and `summary`. No page is built for it; the list links straight to it.
+The homepage shows the 3 newest notes when any are published. `/blog/` and `/classic/notes/` redirect to `/notes/`. The four older articles are kept unpublished in `_posts/`.
 
 ### Adding a news item
 
@@ -73,7 +75,7 @@ With Docker instead: `docker compose up`, then open http://localhost:4000. The `
 
 ## Publishing
 
-Pushing to `master` builds and deploys the site with `.github/workflows/jekyll.yml`. Pull requests run the same build plus a check that every page, homepage section and the CV PDF exist, but they do not deploy.
+Pushing to `master` builds and deploys the site with `.github/workflows/jekyll.yml`. Pull requests run the same build and checks, but they do not deploy. The checks cover every page and homepage section, the notebook pages and redirects, that source files are not deployed, and the publication safety tests in `scripts/test-notes.sh`.
 
 ## Credits and licence
 
