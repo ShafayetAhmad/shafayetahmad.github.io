@@ -7,6 +7,14 @@ header:
   image: blog/secure-tunnels-made-simple-navigating-the-webs-secret-passageways/cover.webp
 original_url: https://shafayet.hashnode.dev/secure-tunnels-made-simple-navigating-the-webs-secret-passageways
 original_source: Hashnode
+type: tutorial
+categories:
+  - Computer Science
+tags:
+  - Computer Networking
+  - Cybersecurity
+redirect_from:
+  - /blog/secure-tunnels-made-simple-navigating-the-webs-secret-passageways/
 ---
 
 ![Cover image reading “Explore the depths of the web with confidence and ease – Secure Tunnels Made Simple!”](/images/blog/secure-tunnels-made-simple-navigating-the-webs-secret-passageways/cover.webp)

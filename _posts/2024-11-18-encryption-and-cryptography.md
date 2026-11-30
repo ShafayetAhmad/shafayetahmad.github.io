@@ -8,7 +8,14 @@ header:
 original_url: https://shafayetahmad.medium.com/encryption-and-cryptography-the-past-present-and-future-part-1-ffc7074d16c9
 original_source: Medium
 redirect_from:
+  - /blog/encryption-and-cryptography/
   - /blog/encryption-and-cryptography-part-1/
+type: technical-note
+categories:
+  - Computer Science
+tags:
+  - Cybersecurity
+  - Cryptography
 ---
 
 ![A First World War portrait with the caption “used semon as invisivle ink!”](/images/blog/encryption-and-cryptography-part-1/cover.webp)

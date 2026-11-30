@@ -1,11 +1,11 @@
-# Top navigation. Section links jump to the homepage; Blog and CV open their own pages.
+# Top navigation. Section links jump to the homepage; Research Notes and CV open their own pages.
 main:
   - title: "News"
     url: /#news
   - title: "Publications"
     url: /#publications
-  - title: "Blog"
-    url: /blog/
+  - title: "Research Notes"
+    url: /notes/
   - title: "Experience"
     url: /#experience
   - title: "CV"
@@ -19,7 +19,7 @@ pages:
     url: /publications/
   - title: "Software and projects"
     url: /software/
-  - title: "Blog"
-    url: /blog/
+  - title: "Research Notebook"
+    url: /notes/
   - title: "Curriculum vitae"
     url: /cv/
