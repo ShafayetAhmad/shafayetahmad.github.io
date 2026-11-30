@@ -7,7 +7,7 @@
 
 // Constants for CDNs
 const PLOTLY_URL = "https://cdn.jsdelivr.net/npm/plotly.js@3.6.0/dist/plotly.min.js";
-const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+const MERMAID_URL = "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
 
 // Detect OS/browser preference
 const browserPref = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -46,20 +46,41 @@ function toggleTheme() {
   localStorage.setItem("theme", new_theme);
   setTheme(new_theme);
   redrawPlotly();
+  redrawMermaid();
 }
 
-// Defer the loading of Mermaid to only if there is a field on the page to be rendered
+// Defer the loading of Mermaid to only if there is a field on the page to be rendered.
+// Diagrams follow the light or dark theme and are redrawn when it changes.
 let mermaidElements = document.querySelectorAll("pre>code.language-mermaid");
+mermaidElements.forEach(function (el) { el.setAttribute("data-source", el.textContent); });
+function mermaidTheme() {
+  return $("html").attr("data-theme") === "dark" ? "dark" : "default";
+}
+function redrawMermaid() {
+  if (mermaidElements.length === 0 || !window.siteMermaid) {
+    return;
+  }
+  mermaidElements.forEach(function (el) {
+    el.removeAttribute("data-processed");
+    el.textContent = el.getAttribute("data-source");
+  });
+  window.siteMermaid.initialize({startOnLoad: false, securityLevel: "strict", theme: mermaidTheme()});
+  window.siteMermaid.run({nodes: Array.prototype.slice.call(mermaidElements)});
+}
 if (mermaidElements.length > 0) {
   document.addEventListener("readystatechange", function() {
+    if (document.readyState !== "complete") {
+      return;
+    }
     // Append the Mermaid module to the DOM
     const moduleScript = document.createElement('script');
     moduleScript.type = 'module';
     moduleScript.textContent = `
       import mermaid from '${MERMAID_URL}';
-      mermaid.initialize({startOnLoad:true, theme:'default'});
-      await mermaid.run({querySelector:'code.language-mermaid'});
+      window.siteMermaid = mermaid;
+      window.dispatchEvent(new Event("site-mermaid-ready"));
     `;
+    window.addEventListener("site-mermaid-ready", redrawMermaid, {once: true});
     document.body.appendChild(moduleScript);
   });
 }
