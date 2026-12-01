@@ -1,0 +1,99 @@
+---
+title: "Research Notebook"
+permalink: /notes/
+redirect_from:
+  - /blog/
+  - /classic/notes/
+layout: profile
+author_profile: false
+description: A working collection of research notes, critical readings and technical experiments in AI, computer science and computational engineering.
+---
+{% assign nb = site.data.notebook %}{% assign idx = site.data.notebook_index %}
+{% assign entries = site.posts | concat: site.external_posts | sort: "date" | reverse %}
+<div class="notebook-page" data-notebook>
+<p class="notebook-intro">{{ nb.intro }}</p>
+
+{% if entries.size == 0 %}
+<div class="notebook-empty">
+  <p><strong>No research notes have been published yet.</strong></p>
+  <p>The first notes will appear here as they are ready. In the meantime, my <a href="{{ '/publications/' | relative_url }}">publications</a> and <a href="{{ '/research/' | relative_url }}">research overview</a> describe what I work on.</p>
+</div>
+{% else %}
+{% if idx.preview %}<p class="note-preview-banner" role="note"><strong>Local preview.</strong> {{ idx.count }} notes are shown; {{ idx.published_count }} of them would be published. Notes marked “Not published” never reach the live site.</p>{% endif %}
+<p class="notebook-count">{{ idx.count }} {% if idx.preview %}previewed{% else %}published{% endif %} {% if idx.count == 1 %}note{% else %}notes{% endif %}{% if idx.external_count > 0 %} and {{ idx.external_count }} {% if idx.external_count == 1 %}article{% else %}articles{% endif %} published elsewhere{% endif %}{% if idx.categories.size > 0 %} across {{ idx.categories.size }} research {% if idx.categories.size == 1 %}area{% else %}areas{% endif %}{% endif %}. <a href="{{ '/rss.xml' | relative_url }}">RSS feed</a></p>
+
+{% assign featured = site.posts | where: "featured", true %}
+{% if featured.size > 0 %}
+<h2 id="featured">Featured</h2>
+<ol class="note-list note-list--featured">
+  {% for note in featured %}{% include note-item.html note=note %}{% endfor %}
+</ol>
+{% endif %}
+
+{% if idx.reading_paths.size > 0 %}
+<h2 id="reading-paths">Reading paths</h2>
+{% for path in idx.reading_paths %}
+<div class="reading-path">
+  <p class="reading-path__title"><strong>{{ path.title | escape }}</strong>{% if path.description %} — {{ path.description | escape }}{% endif %}</p>
+  <ol>{% for item in path.items %}<li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a> <span class="note-links__meta">{{ item.type_label }}</span></li>{% endfor %}</ol>
+</div>
+{% endfor %}
+{% endif %}
+
+{% assign updated = site.posts | where_exp: "n", "n.updated" | sort: "updated" | reverse %}
+{% if updated.size > 0 %}
+<h2 id="recently-updated">Recently updated</h2>
+<ul class="note-links">
+  {% for note in updated limit: nb.recent_updates_limit %}<li><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a> <span class="note-links__meta">{{ note.type_label }} · updated {{ note.updated | date: "%-d %b %Y" }}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if idx.categories.size > 0 or idx.tags.size > 0 %}
+<h2 id="topics">Browse by topic</h2>
+<div class="notebook-topics">
+  {% for c in idx.categories %}
+  <div class="notebook-topic">
+    <a class="notebook-topic__name" href="{{ c.url | relative_url }}">{{ c.name | escape }}</a> <span class="notebook-topic__count">{{ c.count }}</span>
+    {% if c.tags.size > 0 %}<ul class="note-tags">{% for t in c.tags %}<li><a href="{{ t.url | relative_url }}">{{ t.name | escape }} <span class="note-tags__count">{{ t.count }}</span></a></li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% endfor %}
+  {% if idx.other_tags.size > 0 %}
+  <div class="notebook-topic">
+    <span class="notebook-topic__name">{% if idx.categories.size > 0 %}Other tags{% else %}Tags{% endif %}</span>
+    <ul class="note-tags">{% for t in idx.other_tags %}<li><a href="{{ t.url | relative_url }}">{{ t.name | escape }} <span class="note-tags__count">{{ t.count }}</span></a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<h2 id="all-notes">All notes</h2>
+<form class="notebook-controls no-print" role="search" aria-label="Search and filter notes" hidden data-search-index="{{ '/notes/search.json' | relative_url }}">
+  <div class="notebook-controls__search">
+    <label for="nb-q">Search</label>
+    <input id="nb-q" name="q" type="search" autocomplete="off" placeholder="Titles, summaries, text, papers…" aria-describedby="nb-status">
+  </div>
+  <div class="notebook-controls__filters">
+    <label>Type <select name="type"><option value="">All types</option>{% for t in idx.types %}<option value="{{ t.key }}">{{ t.label }} ({{ t.count }})</option>{% endfor %}</select></label>
+    {% if idx.categories.size > 0 %}<label>Area <select name="category"><option value="">All areas</option>{% for c in idx.categories %}<option value="{{ c.name | escape }}">{{ c.name | escape }} ({{ c.count }})</option>{% endfor %}</select></label>{% endif %}
+    {% if idx.tags.size > 0 %}<label>Tag <select name="tag"><option value="">All tags</option>{% for t in idx.tags %}<option value="{{ t.name | escape }}">{{ t.name | escape }} ({{ t.count }})</option>{% endfor %}</select></label>{% endif %}
+    <label>Sort <select name="sort">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="updated">Recently updated</option>
+      <option value="title">Title A–Z</option>
+      <option value="relevance">Best match</option>
+    </select></label>
+    <button type="reset" class="note-button">Reset</button>
+  </div>
+  <p id="nb-status" class="notebook-status" role="status" aria-live="polite"></p>
+</form>
+<ol class="note-list" id="nb-list">
+  {% for note in entries %}{% include note-item.html note=note %}{% endfor %}
+</ol>
+<p class="notebook-noresults" id="nb-noresults" hidden>No notes match these filters. <button type="button" class="note-button" data-reset>Clear filters</button></p>
+{% endif %}
+
+<p class="note-disclaimer">{{ nb.disclaimer }}</p>
+</div>
+<script defer src="{{ '/assets/js/notebook/notebook.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

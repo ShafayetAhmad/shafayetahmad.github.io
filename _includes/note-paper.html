@@ -1,0 +1,19 @@
+{% comment %}
+  The paper (or papers) a note discusses, from the note's `paper` and `papers`
+  front matter. Only fields that are filled in are shown.
+{% endcomment %}{% if page.paper_list.size > 0 %}
+<section class="note-paper" aria-label="{% if page.paper_list.size > 1 %}Papers discussed{% else %}Paper discussed{% endif %}">
+  <p class="note-paper__label">{% if page.paper_list.size > 1 %}Papers discussed{% else %}Paper discussed{% endif %}</p>
+  {% for p in page.paper_list %}
+  <dl class="note-paper__fields">
+    {% if p.title %}<div><dt>Title</dt><dd><cite>{{ p.title | escape }}</cite></dd></div>{% endif %}
+    {% if p.authors and p.authors.size > 0 %}<div><dt>Authors</dt><dd>{{ p.authors | join: ", " | escape }}</dd></div>{% endif %}
+    {% if p.year %}<div><dt>Year</dt><dd>{{ p.year }}</dd></div>{% endif %}
+    {% if p.venue %}<div><dt>Venue</dt><dd>{{ p.venue | escape }}</dd></div>{% endif %}
+    {% if p.status %}<div><dt>Status</dt><dd>{{ p.status | escape }}</dd></div>{% endif %}
+    {% capture p_links %}{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">DOI: {{ p.doi | escape }}</a>{% endif %}{% if p.arxiv %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv: {{ p.arxiv | escape }}</a>{% endif %}{% if p.url %}<a href="{{ p.url }}">Paper</a>{% endif %}{% if p.code %}<a href="{{ p.code }}">Code</a>{% endif %}{% for d in p.datasets %}{% if d.url %}<a href="{{ d.url }}">{{ d.name | default: "Dataset" | escape }}</a>{% else %}<a href="{{ d }}">Dataset</a>{% endif %}{% endfor %}{% endcapture %}
+    {% assign p_links = p_links | strip %}{% if p_links != "" %}<div><dt>Links</dt><dd class="note-paper__links">{{ p_links }}</dd></div>{% endif %}
+  </dl>
+  {% endfor %}
+</section>
+{% endif %}

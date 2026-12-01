@@ -1,0 +1,136 @@
+---
+layout: default
+---
+{% comment %}
+  A research note. Notes are files in _posts/; see RESEARCH_NOTES.md.
+  Most fields are optional and are shown only when filled in.
+{% endcomment %}
+{% include base_path %}
+{% assign nb = site.data.notebook %}
+{% assign note_url = page.url | prepend: site.baseurl | prepend: site.url %}
+{% assign toc_min = nb.toc_min_headings | default: 3 %}
+{% assign show_toc = false %}{% if page.toc.size >= toc_min %}{% assign show_toc = true %}{% endif %}
+{% assign name_parts = site.author.name | split: " " %}{% assign author_last = name_parts | last %}
+{% capture author_initials %}{% for part in name_parts %}{% unless forloop.last %}{{ part | slice: 0 }}. {% endunless %}{% endfor %}{% endcapture %}
+{% assign author_first = name_parts | pop | join: " " %}
+{% assign note_year = page.date | date: "%Y" %}
+{% assign first_word = page.note_slug | split: "-" | first %}
+{% assign bib_key = author_last | downcase | append: note_year | append: first_word %}
+{% assign bib_title = page.title | replace: "\", "\textbackslash{}" | replace: "&", "\&" | replace: "%", "\%" | replace: "$", "\$" | replace: "#", "\#" | replace: "_", "\_" %}
+<div id="main" role="main">
+  <article class="page note" itemscope itemtype="https://schema.org/Article">
+    <div class="page__inner-wrap">
+      <section id="main-content" class="page__content academic-page note-page{% if show_toc %} note-page--toc{% endif %}">
+        {% if page.notebook_preview %}<p class="note-preview-banner" role="note"><strong>Local preview.</strong> This note is not published ({{ page.notebook_preview }}). It is only visible because you ran a preview build.</p>{% endif %}
+        <nav class="note-breadcrumb no-print" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="{{ '/notes/' | relative_url }}">{{ nb.nav_label | default: "Research Notes" }}</a></li>
+            {% for c in page.category_links limit: 1 %}<li><a href="{{ c.url | relative_url }}">{{ c.name | escape }}</a></li>{% endfor %}
+          </ol>
+        </nav>
+        <header class="note-header">
+          <p class="note-kicker">{{ page.type_label }}</p>
+          <h1 class="hero-title" itemprop="headline">{{ page.title | escape }}</h1>
+          <p class="note-meta">
+            By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">{{ site.author.name }}</span></span>
+            · <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%-d %B %Y" }}</time>
+            {% if page.updated %}· Updated <time datetime="{{ page.updated | date_to_xmlschema }}" itemprop="dateModified">{{ page.updated | date: "%-d %B %Y" }}</time>{% endif %}
+            · {{ page.reading_minutes }} min read
+            {% if page.original_url %}· First published on <a href="{{ page.original_url }}">{{ page.original_source | default: "another site" | escape }}</a>{% endif %}
+          </p>
+          {% if page.summary %}<p class="note-summary" itemprop="description"><span class="note-summary__label">Summary.</span> {{ page.summary | escape }}</p>{% endif %}
+          {% include note-paper.html %}
+          {% if page.category_links.size > 0 or page.tag_links.size > 0 %}
+          <div class="note-taxonomy">
+            {% if page.category_links.size > 0 %}<p><span class="note-taxonomy__label">Areas</span> {% for c in page.category_links %}<a href="{{ c.url | relative_url }}">{{ c.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
+            {% if page.tag_links.size > 0 %}<ul class="note-tags" aria-label="Tags">{% for t in page.tag_links %}<li><a href="{{ t.url | relative_url }}">{{ t.name | escape }}</a></li>{% endfor %}</ul>{% endif %}
+          </div>
+          {% endif %}
+        </header>
+
+        <div class="note-layout">
+          {% if show_toc %}
+          <nav class="note-toc no-print" aria-label="Contents">
+            <details open>
+              <summary>Contents</summary>
+              <ol>
+                {% for h in page.toc %}<li class="note-toc__item note-toc__item--h{{ h.level }}"><a href="#{{ h.id }}">{{ h.text | escape }}</a></li>
+                {% endfor %}
+              </ol>
+            </details>
+          </nav>
+          {% endif %}
+          <div class="note-body post-body" itemprop="articleBody">
+            {{ content }}
+          </div>
+        </div>
+
+        {% if page.reference_list.size > 0 %}
+        <section class="note-references" aria-labelledby="note-references">
+          <h2 id="note-references">References</h2>
+          <ol>
+            {% for r in page.reference_list %}
+            <li id="ref-{{ r.id | escape }}" value="{{ r.number }}">
+              {{ r.text }}
+              {% if r.doi %}<a href="https://doi.org/{{ r.doi }}">doi:{{ r.doi | escape }}</a>{% endif %}
+              {% if r.arxiv %}<a href="https://arxiv.org/abs/{{ r.arxiv }}">arXiv:{{ r.arxiv | escape }}</a>{% endif %}
+              {% if r.url %}<a href="{{ r.url }}">Link</a>{% endif %}
+              {% if r.cited %}<a class="ref-back" href="#cite-{{ r.id | escape }}-1" aria-label="Back to the first citation">↩</a>{% endif %}
+              {% if r.bibtex %}<details class="ref-bibtex"><summary>BibTeX</summary><pre><code>{{ r.bibtex | escape }}</code></pre></details>{% endif %}
+            </li>
+            {% endfor %}
+          </ol>
+        </section>
+        {% endif %}
+
+        {% if page.related.size > 0 %}
+        <section class="note-related" aria-labelledby="note-related">
+          <h2 id="note-related">Related notes</h2>
+          <ul class="note-links">
+            {% for r in page.related %}<li><a href="{{ r.url | relative_url }}">{{ r.title | escape }}</a> <span class="note-links__meta">{{ r.type_label }} · {{ r.reason }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        {% if page.backlinks.size > 0 %}
+        <section class="note-backlinks" aria-labelledby="note-backlinks">
+          <h2 id="note-backlinks">Notes that link here</h2>
+          <ul class="note-links">
+            {% for r in page.backlinks %}<li><a href="{{ r.url | relative_url }}">{{ r.title | escape }}</a> <span class="note-links__meta">{{ r.type_label }} · {{ r.date | date: "%-d %b %Y" }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        <section class="note-cite" aria-labelledby="note-cite">
+          <h2 id="note-cite">Cite this note</h2>
+          <p class="note-cite__text" id="note-citation">{{ author_last }}, {{ author_initials | strip }} ({{ note_year }}). <em>{{ page.title | escape }}</em> [Research note]. Research Notebook. {% if page.updated %}Last updated {{ page.updated | date: "%-d %B %Y" }}. {% endif %}{{ note_url }}</p>
+          <p class="note-cite__actions no-print" hidden>
+            <button type="button" class="note-button" data-copy-text="{{ note_url }}">Copy link</button>
+            <button type="button" class="note-button" data-copy-target="note-citation">Copy citation</button>
+            <button type="button" class="note-button" data-copy-target="note-bibtex">Copy BibTeX</button>
+          </p>
+          <details class="note-cite__bibtex">
+            <summary>BibTeX</summary>
+            <pre><code id="note-bibtex">@misc{% raw %}{{% endraw %}{{ bib_key }},
+  author       = {% raw %}{{% endraw %}{{ author_last }}, {{ author_first }}{% raw %}}{% endraw %},
+  title        = {% raw %}{{{% endraw %}{{ bib_title }}{% raw %}}}{% endraw %},
+  year         = {% raw %}{{% endraw %}{{ note_year }}{% raw %}}{% endraw %},
+  howpublished = {% raw %}{\url{{% endraw %}{{ note_url }}{% raw %}}}{% endraw %},
+  note         = {% raw %}{{% endraw %}Research note, not peer reviewed{% if page.updated %}. Last updated {{ page.updated | date: "%Y-%m-%d" }}{% endif %}<span data-accessed></span>{% raw %}}{% endraw %}
+}</code></pre>
+          </details>
+          {% if nb.disclaimer %}<p class="note-disclaimer">{{ nb.disclaimer }}</p>{% endif %}
+        </section>
+
+        <nav class="post-nav no-print" aria-label="Previous and next notes">
+          {% if page.previous %}<a class="post-nav__prev" href="{{ page.previous.url | relative_url }}"><span class="post-nav__label">Older note</span>{{ page.previous.title | escape }}</a>{% endif %}
+          {% if page.next %}<a class="post-nav__next" href="{{ page.next.url | relative_url }}"><span class="post-nav__label">Newer note</span>{{ page.next.title | escape }}</a>{% endif %}
+        </nav>
+      </section>
+    </div>
+  </article>
+</div>
+<script defer src="{{ '/assets/js/notebook/note.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% if page.has_math or page.math == true %}<span hidden data-notebook-math></span>{% endif %}

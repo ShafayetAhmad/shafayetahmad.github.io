@@ -7,6 +7,15 @@ header:
   image: blog/algebra-is-not-that-important/cover.webp
 original_url: https://shafayetahmad.medium.com/algebra-is-not-that-important-2ee024fc68e4
 original_source: Medium
+type: perspective
+categories:
+  - Computer Science
+  - Perspectives
+tags:
+  - Mathematics
+  - Algorithms
+redirect_from:
+  - /blog/algebra-is-not-that-important/
 ---
 
 ![A joke pie chart titled “Real life jobs that use Algebra”, with the whole circle labelled “Algebra teacher”](/images/blog/algebra-is-not-that-important/cover.webp)

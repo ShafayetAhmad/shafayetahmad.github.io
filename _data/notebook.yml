@@ -1,0 +1,170 @@
+# Central configuration for the Research Notebook (/notes/).
+# See RESEARCH_NOTES.md for how each part is used.
+
+title: Research Notebook
+nav_label: Research Notes
+intro: >-
+  A working collection of my research notes, critical readings, technical
+  experiments and explorations across artificial intelligence, computer science
+  and computational engineering. It records how my understanding of the
+  literature, emerging methods and open questions develops over time.
+disclaimer: >-
+  These are independent working notes, not peer-reviewed publications. Where a
+  note discusses someone else's work, callouts mark which statements are the
+  original authors' claims and which are my own interpretation or criticism.
+
+# How many notes the homepage shows.
+homepage_limit: 3
+# How many entries the "Recently updated" list shows.
+recent_updates_limit: 5
+# How many related notes a note page shows.
+related_limit: 5
+# Characters of note text that go into the search index, per note.
+search_text_limit: 6000
+# A note's table of contents is shown when it has at least this many headings.
+toc_min_headings: 3
+
+# Content types. The key is the value used in a note's `type` field.
+# Add a type here to make it available; no code changes are needed.
+# `template` names a file in _templates/notes/ used by scripts/new-note.py.
+types:
+  paper-review:
+    label: Paper Review
+    description: A critical reading of one paper.
+    template: paper-review
+  literature-review:
+    label: Literature Review
+    description: A synthesis across several papers on one question.
+    template: literature-review
+  research-essay:
+    label: Research Essay
+    description: An argued position on a research question.
+    template: research-essay
+  technical-note:
+    label: Technical Note
+    description: An explanation of a method, system or technique.
+    template: technical-note
+  experiment:
+    label: Experiment
+    description: A small study with a question, setup, results and limits.
+    template: experiment
+  tutorial:
+    label: Tutorial
+    description: Step-by-step instructions for a task.
+    template: tutorial
+  reading-list:
+    label: Reading List
+    description: An ordered list of papers on a topic.
+    template: reading-list
+  open-question:
+    label: Open Research Question
+    description: A question I think is unresolved, and why it matters.
+    template: open-question
+  reflection:
+    label: Research Reflection
+    description: Thoughts on how research is going or how I work.
+    template: note
+  perspective:
+    label: Perspective
+    description: A shorter opinion piece.
+    template: note
+  note:
+    label: Note
+    description: Anything that does not fit another type.
+    template: note
+
+# Callouts, written in Markdown as:
+#   > [!interpretation] Optional title
+#   > Text of the callout.
+# `voice` says whose statement it is. It is shown as text, so the meaning
+# does not depend on colour. `aliases` are other names accepted in Markdown.
+callouts:
+  claim:
+    label: Authors' claim
+    voice: paper
+    icon: "❝"
+  key-finding:
+    label: Key finding
+    voice: paper
+    icon: "★"
+  established:
+    label: Established finding
+    voice: field
+    icon: "✓"
+  definition:
+    label: Definition
+    voice: neutral
+    icon: "≡"
+  interpretation:
+    label: My interpretation
+    voice: mine
+    icon: "◐"
+  critique:
+    label: Critical observation
+    voice: mine
+    icon: "✎"
+    aliases: [criticism, critical]
+  limitation:
+    label: Limitation
+    voice: mine
+    icon: "⚠"
+  research-gap:
+    label: Research gap
+    voice: mine
+    icon: "◌"
+    aliases: [gap]
+  hypothesis:
+    label: Hypothesis (unverified)
+    voice: mine
+    icon: "?"
+  question:
+    label: Open research question
+    voice: mine
+    icon: "?"
+    aliases: [open-question, faq]
+  direction:
+    label: Proposed research direction
+    voice: mine
+    icon: "→"
+    aliases: [future-work]
+  reproducibility:
+    label: Reproducibility concern
+    voice: mine
+    icon: "↻"
+  important:
+    label: Important note
+    voice: neutral
+    icon: "!"
+    aliases: [warning, caution, attention]
+  note:
+    label: Note
+    voice: neutral
+    icon: "i"
+    aliases: [info, tip, abstract, summary, example, quote]
+
+# Suggested research areas and topics. This is a starting vocabulary, not a
+# fixed list: a note's `categories` may use any name. Areas are shown on the
+# notebook page only once a published note uses them. Topics listed here are
+# grouped under their area in the tag index.
+areas:
+  - name: Artificial Intelligence and Machine Learning
+    topics: [Large Language Models, Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Model Architectures, Training and Inference]
+  - name: AI Safety and Reliability
+    topics: [AI Safety, AI Alignment, Mechanistic Interpretability, Explainable AI, AI Evaluation, AI Reliability, Human–AI Interaction, Human-in-the-Loop Systems, Trustworthy AI, AI Governance, Model Editing, Weight-Space Programming]
+  - name: AI Systems
+    topics: [Retrieval-Augmented Generation, Knowledge Graphs, Multi-Agent Systems, Agentic AI, Autonomous Systems, AI Memory Systems, Local and Offline AI, AI Orchestration, Tool-Using Language Models]
+  - name: Computational Engineering
+    topics: [Building Information Modelling, IFC and openBIM, Fire Safety Engineering, Evacuation Modelling, Fire and Smoke Modelling, Computational Fluid Dynamics, Digital Twins, Engineering Automation, Performance-Based Engineering, Engineering Simulation]
+  - name: Computer Science
+    topics: [Algorithms, Data Structures, Software Engineering, Distributed Systems, Computational Complexity, Systems Architecture, Cybersecurity, Computer Networking]
+  - name: Research Methodology
+    topics: [Experimental Design, Literature Review, Benchmarking, Reproducibility, Scientific Reasoning, Research Evaluation]
+  - name: Perspectives
+    topics: [Emerging Technologies, Independent Research Reflections, Interdisciplinary Research]
+
+# Curated reading paths: ordered lists of note slugs. A path is shown only if
+# at least two of its notes are published; unpublished notes are skipped.
+reading_paths: []
+#  - title: Interpretability from first principles
+#    description: Start here if you are new to the topic.
+#    notes: [understanding-mechanistic-interpretability, another-note-slug]

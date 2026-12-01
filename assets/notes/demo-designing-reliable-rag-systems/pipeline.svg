@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" role="img" aria-label="Demonstration diagram: query, retrieve, generate, check">
+  <style>text{font:14px sans-serif;fill:#3d4650}rect{fill:#f1f5f3;stroke:#118659;stroke-width:1.5}path{stroke:#6c7380;stroke-width:1.5;fill:none}</style>
+  <rect x="10" y="40" width="120" height="40" rx="6"/><text x="70" y="65" text-anchor="middle">Query</text>
+  <rect x="170" y="40" width="120" height="40" rx="6"/><text x="230" y="65" text-anchor="middle">Retrieve</text>
+  <rect x="330" y="40" width="120" height="40" rx="6"/><text x="390" y="65" text-anchor="middle">Generate</text>
+  <rect x="490" y="40" width="140" height="40" rx="6"/><text x="560" y="65" text-anchor="middle">Check sources</text>
+  <path d="M130 60h40M290 60h40M450 60h40"/>
+</svg>

@@ -1,0 +1,539 @@
+/* ==========================================================================
+   RESEARCH NOTEBOOK
+   The /notes/ page, note pages and area/tag pages. Builds on the variables
+   and type scale in _academic-profile.scss, so light and dark themes follow.
+   ========================================================================== */
+
+:root {
+  --note-voice-paper: #2f62a8;
+  --note-voice-mine: #0b6b47;
+  --note-voice-field: #6a4aa5;
+  --note-voice-neutral: #5f6672;
+  --note-voice-warn: #9a5b00;
+  --note-tint: rgba(17, 134, 89, 0.05);
+  --note-tint-paper: rgba(47, 98, 168, 0.06);
+  --note-tint-field: rgba(106, 74, 165, 0.06);
+  --note-tint-warn: rgba(154, 91, 0, 0.07);
+  --note-tint-neutral: rgba(95, 102, 114, 0.06);
+  --note-chip-bg: #f1f5f3;
+  --note-chip-text: #3d4650;
+  --note-focus: #118659;
+}
+html[data-theme="dark"] {
+  --note-voice-paper: #8ab4f8;
+  --note-voice-mine: #5fd0a0;
+  --note-voice-field: #c3a6f0;
+  --note-voice-neutral: #aab2bc;
+  --note-voice-warn: #f0b45b;
+  --note-tint: rgba(95, 208, 160, 0.07);
+  --note-tint-paper: rgba(138, 180, 248, 0.08);
+  --note-tint-field: rgba(195, 166, 240, 0.08);
+  --note-tint-warn: rgba(240, 180, 91, 0.08);
+  --note-tint-neutral: rgba(170, 178, 188, 0.07);
+  --note-chip-bg: #232a27;
+  --note-chip-text: #c9ced4;
+  --note-focus: #5fd0a0;
+}
+
+/* Shared pieces --------------------------------------------------------- */
+
+.notebook-page :focus-visible,
+.note-page :focus-visible {
+  outline: 2px solid var(--note-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.note-kicker {
+  margin: 0 0 0.1rem;
+  color: $profile-muted;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.note-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+.note-breadcrumb li + li::before {
+  content: "›";
+  margin: 0 0.45rem;
+  color: $profile-faint;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+}
+.note-tags li { margin: 0; }
+.note-tags a,
+.note-tags li > span {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--note-chip-bg);
+  color: var(--note-chip-text) !important;
+}
+.note-tags a:hover { text-decoration: underline; }
+.note-tags__count { color: $profile-muted; }
+
+.note-badge {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--profile-badge-border);
+  border-radius: 4px;
+  background: var(--profile-badge-bg);
+  color: var(--profile-badge-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
+
+.note-button {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--profile-card-border);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.note-button:hover { border-color: $profile-accent; color: $profile-accent; }
+
+.note-links {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+.note-links li { margin: 0.25rem 0; }
+.note-links__meta { color: $profile-muted; font-size: 0.82rem; }
+
+.note-disclaimer {
+  margin-top: 2rem;
+  color: $profile-muted;
+  font-size: 0.82rem;
+}
+
+/* Note lists ------------------------------------------------------------ */
+
+.note-list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.note-item {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid $profile-rule;
+}
+.note-item:last-child { border-bottom: 0; }
+.note-item__title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+.note-item__external { color: $profile-muted; font-size: 0.8rem; }
+.note-item__meta,
+.note-item__paper {
+  color: $profile-muted;
+  font-size: 0.82rem;
+}
+.note-item__paper cite { font-style: italic; }
+.academic-page .note-item__summary {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+}
+.academic-page .note-item .note-tags { margin: 0.35rem 0 0; }
+.note-list--compact .note-item { padding: 0.55rem 0; }
+
+/* Notebook page --------------------------------------------------------- */
+
+.notebook-intro { margin-bottom: 0.4rem; }
+.notebook-count { color: $profile-muted; font-size: 0.88rem; }
+.notebook-empty {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--profile-card-border);
+  border-radius: 6px;
+}
+.notebook-empty p { margin: 0.2rem 0; }
+
+.notebook-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.8rem 1.4rem;
+  margin-top: 0.6rem;
+}
+.notebook-topic__name { font-weight: 600; }
+.notebook-topic__count { color: $profile-muted; font-size: 0.82rem; }
+
+.reading-path { margin: 0.5rem 0 0.9rem; }
+.reading-path ol { margin: 0.2rem 0 0; }
+
+.notebook-controls {
+  margin: 0.7rem 0 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--profile-card-border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.notebook-controls[hidden] { display: none; }
+.academic-page .notebook-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: $profile-muted;
+}
+.notebook-controls__search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.academic-page .notebook-controls input[type="search"],
+.academic-page .notebook-controls select {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--profile-card-border);
+  border-radius: 4px;
+  background: var(--global-bg-color, transparent);
+  color: var(--global-text-color, inherit);
+  font: inherit;
+  font-size: 0.88rem;
+}
+.notebook-controls input[type="search"] { flex: 1; min-width: 0; }
+.notebook-controls__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-top: 0.6rem;
+}
+.academic-page .notebook-controls__filters select { max-width: 14rem; }
+html[data-theme="dark"] .academic-page .notebook-controls input[type="search"],
+html[data-theme="dark"] .academic-page .notebook-controls select { background: var(--global-bg-color); }
+.notebook-status {
+  margin: 0.5rem 0 0;
+  color: $profile-muted;
+  font-size: 0.82rem;
+}
+.notebook-status:empty { display: none; }
+.notebook-noresults { color: $profile-muted; }
+.note-item[hidden] { display: none; }
+.note-item mark {
+  background: var(--profile-badge-bg);
+  color: inherit;
+  padding: 0 1px;
+}
+
+/* Note page ------------------------------------------------------------- */
+
+.note-preview-banner {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px dashed var(--note-voice-warn);
+  border-radius: 6px;
+  background: var(--note-tint-warn);
+  font-size: 0.85rem;
+}
+
+.note-header .hero-title { margin-bottom: 0.3rem; }
+.note-meta {
+  margin: 0 0 0.6rem;
+  color: $profile-muted;
+  font-size: 0.86rem;
+}
+.note-summary {
+  margin: 0.8rem 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid $profile-accent;
+  background: var(--note-tint);
+  font-size: 0.95rem;
+}
+.note-summary__label { font-weight: 600; }
+
+.note-paper {
+  margin: 0.8rem 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--profile-card-border);
+  border-radius: 6px;
+  font-size: 0.86rem;
+}
+.note-paper__label {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+}
+.note-paper__fields { margin: 0 0 0.4rem; }
+.note-paper__fields + .note-paper__fields {
+  padding-top: 0.4rem;
+  border-top: 1px solid $profile-rule;
+}
+.note-paper__fields div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.6rem;
+}
+.academic-page .note-paper__fields dt {
+  margin: 0;
+  color: $profile-muted;
+  font-weight: 400;
+}
+.academic-page .note-paper__fields dd {
+  margin: 0;
+  font-size: inherit;
+}
+.note-paper__fields div + div { margin-top: 0.15rem; }
+.note-paper__links a + a { margin-left: 0.8rem; }
+
+.note-taxonomy { margin: 0.6rem 0 0.2rem; font-size: 0.86rem; }
+.note-taxonomy p { margin: 0; }
+.note-taxonomy__label { color: $profile-muted; margin-right: 0.3rem; }
+
+/* Table of contents: inline on narrow screens, in the left margin on wide ones. */
+.note-layout { position: relative; }
+.note-toc {
+  margin: 1rem 0;
+  font-size: 0.84rem;
+}
+.note-toc details {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid $profile-rule;
+  border-radius: 6px;
+}
+.note-toc summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.note-toc ol {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.note-toc__item { margin: 0.15rem 0; }
+.note-toc__item--h3 { padding-left: 0.9rem; font-size: 0.8rem; }
+.note-toc a { color: $profile-muted !important; }
+.note-toc a:hover,
+.note-toc a[aria-current="true"] { color: $profile-accent !important; }
+
+@media (min-width: 1240px) {
+  .note-page--toc .note-toc {
+    position: absolute;
+    top: 0;
+    right: calc(100% + 2rem);
+    width: 12.5rem;
+    height: 100%;
+    margin: 0;
+  }
+  .note-page--toc .note-toc details {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    border: 0;
+    padding: 0;
+  }
+}
+
+/* Note body: long-form reading */
+.note-body {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+/* Links inside running text are underlined, so they do not rely on colour. */
+.academic-page .note-body p a,
+.academic-page .note-body li a,
+.academic-page .note-body td a,
+.academic-page .note-references li a,
+.academic-page .notebook-count a,
+.academic-page .notebook-empty a,
+.academic-page .note-paper__links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.academic-page .note-body a.heading-anchor,
+.academic-page .note-body .footnote { text-decoration: none; }
+.academic-page .note-body .footnotes { color: $profile-muted; font-size: 0.85rem; }
+.academic-page .note-body .cite { text-decoration: none; border-bottom: 1px dotted currentColor; }
+.note-body h2,
+.note-body h3,
+.note-body h4 { scroll-margin-top: 1rem; }
+.heading-anchor {
+  margin-left: 0.3rem;
+  color: $profile-faint !important;
+  font-weight: 400;
+  opacity: 0;
+  text-decoration: none;
+}
+.note-body h2:hover .heading-anchor,
+.note-body h3:hover .heading-anchor,
+.note-body h4:hover .heading-anchor,
+.heading-anchor:focus { opacity: 1; }
+
+.note-figure { margin: 1.5rem 0; text-align: center; }
+.note-figure img { margin-bottom: 0.4rem; }
+.note-figure figcaption {
+  font-family: inherit;
+  color: $profile-muted;
+  font-size: 0.85rem;
+}
+
+.table-wrap {
+  margin: 1.2rem 0;
+  overflow-x: auto;
+}
+.table-wrap table {
+  width: auto;
+  min-width: 60%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 0.35rem 0.7rem;
+  border-bottom: 1px solid $profile-rule;
+  text-align: left;
+  vertical-align: top;
+}
+.table-wrap thead th {
+  border-bottom: 2px solid var(--profile-divider);
+  font-weight: 600;
+}
+
+/* Maths */
+.note-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
+
+/* Mermaid diagrams (drawn by assets/js/_main.js) */
+.note-body pre:has(> code.language-mermaid[data-processed]) {
+  background: none;
+  border: 0;
+  text-align: center;
+}
+
+/* Code copy button */
+.note-body div.highlighter-rouge,
+.note-body figure.highlight { position: relative; }
+.code-copy {
+  position: absolute;
+  top: 0.35rem;
+  right: 2.6rem;
+  z-index: 1;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--profile-card-border);
+  border-radius: 4px;
+  background: var(--global-bg-color, #fff);
+  color: $profile-muted;
+  font-size: 0.72rem;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.code-copy:hover,
+.code-copy:focus-visible { color: $profile-accent; opacity: 1; }
+
+/* Citations */
+.cite-group { font-size: 0.88em; white-space: nowrap; }
+.cite--missing { color: var(--note-voice-warn); }
+.note-references ol { padding-left: 1.6rem; font-size: 0.88rem; }
+.note-references li { margin: 0.35rem 0; }
+.note-references li:target { background: var(--note-tint); }
+.note-references a { margin-left: 0.25rem; }
+.ref-back { text-decoration: none; }
+.ref-bibtex summary { font-size: 0.8rem; cursor: pointer; color: $profile-muted; }
+
+/* Wiki links that point at no published note */
+.wikilink--unresolved {
+  border-bottom: 1px dotted $profile-faint;
+}
+
+.note-related,
+.note-backlinks,
+.note-references,
+.note-cite { margin-top: 2rem; }
+
+.note-cite__text { font-size: 0.88rem; }
+.note-cite__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.note-cite__actions[hidden] { display: none; }
+.note-cite__bibtex { margin-top: 0.6rem; }
+.note-cite__bibtex summary { font-size: 0.85rem; cursor: pointer; color: $profile-muted; }
+.note-cite__bibtex pre { font-size: 0.78rem; white-space: pre-wrap; word-break: break-word; }
+
+.post-nav__label {
+  display: block;
+  color: $profile-muted;
+  font-size: 0.75rem;
+}
+
+/* Callouts --------------------------------------------------------------
+   Each callout shows its type as text and an icon. The border style also
+   differs by whose statement it is: solid for the paper's authors, double
+   for established findings, dashed for my own views. */
+
+.callout {
+  --callout-colour: var(--note-voice-neutral);
+  --callout-tint: var(--note-tint-neutral);
+  margin: 1.3rem 0;
+  padding: 0.65rem 0.95rem 0.15rem;
+  border-left: 4px solid var(--callout-colour);
+  border-radius: 0 6px 6px 0;
+  background: var(--callout-tint);
+  font-size: 0.95rem;
+}
+.callout > :last-child { margin-bottom: 0.5rem; }
+.callout--voice-paper { --callout-colour: var(--note-voice-paper); --callout-tint: var(--note-tint-paper); }
+.callout--voice-field { --callout-colour: var(--note-voice-field); --callout-tint: var(--note-tint-field); border-left-style: double; border-left-width: 6px; }
+.callout--voice-mine { --callout-colour: var(--note-voice-mine); --callout-tint: var(--note-tint); border-left-style: dashed; }
+.callout--limitation,
+.callout--reproducibility,
+.callout--important { --callout-colour: var(--note-voice-warn); --callout-tint: var(--note-tint-warn); }
+
+.callout__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.callout__icon {
+  display: inline-block;
+  width: 1.2em;
+  color: var(--callout-colour);
+  font-weight: 700;
+  text-align: center;
+}
+.callout__label {
+  color: var(--callout-colour);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.callout__heading { margin-left: 0.5rem; font-weight: 600; }
+details.callout > summary { cursor: pointer; }
+details.callout:not([open]) { padding-bottom: 0.5rem; }
+
+@media (max-width: 700px) {
+  .academic-page .notebook-controls__filters label { display: flex; width: 100%; justify-content: space-between; }
+  .academic-page .notebook-controls__filters select { flex: 1 1 0; min-width: 0; width: 0; max-width: none; }
+  .note-paper__fields div { grid-template-columns: 4.5rem 1fr; }
+  .code-copy { right: 0.4rem; top: auto; bottom: 0.35rem; }
+}
+
+@media print {
+  .notebook-controls,
+  .note-toc,
+  .code-copy,
+  .heading-anchor { display: none !important; }
+  .callout { break-inside: avoid; }
+}

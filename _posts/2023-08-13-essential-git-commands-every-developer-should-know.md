@@ -7,6 +7,14 @@ header:
   image: blog/essential-git-commands-every-developer-should-know/cover.webp
 original_url: https://shafayet.hashnode.dev/essential-git-commands-every-developer-should-know
 original_source: Hashnode
+type: tutorial
+categories:
+  - Computer Science
+tags:
+  - Software Engineering
+  - Git
+redirect_from:
+  - /blog/essential-git-commands-every-developer-should-know/
 ---
 
 ![Git and GitHub logos](/images/blog/essential-git-commands-every-developer-should-know/cover.webp)

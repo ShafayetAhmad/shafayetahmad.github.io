@@ -67,8 +67,25 @@ jobs:
             grep -Fq "id=\"$section\"" _site/index.html || { echo "Missing home section $section"; exit 1; }
           done
           test -s _site/bn/index.html && grep -Fq 'url=https://www.shafayetahmad.com/' _site/bn/index.html
-          grep -Fq 'url=https://www.shafayetahmad.com/blog/' _site/notes/index.html
           grep -Fq '<loc>https://www.shafayetahmad.com/sitemap.xml</loc>' _site/sitemap-index.xml
+      - name: Check Research Notes output
+        run: |
+          # /notes/ is the notebook itself; /blog/ and /classic/notes/ redirect to it.
+          grep -Fq 'data-notebook' _site/notes/index.html
+          grep -Fq '<link rel="canonical" href="https://www.shafayetahmad.com/notes/">' _site/notes/index.html
+          grep -Fq 'url=https://www.shafayetahmad.com/notes/' _site/blog/index.html
+          grep -Fq 'url=https://www.shafayetahmad.com/notes/' _site/classic/notes/index.html
+          grep -Fq 'href="/notes/">Research Notes</a>' _site/index.html
+          grep -Fq 'Research Notebook</a>' _site/sitemap/index.html
+          python3 -c "import json; json.load(open('_site/notes/search.json'))"
+          for x in rss.xml sitemap.xml sitemap-index.xml; do python3 -c "import sys,xml.dom.minidom as m; m.parse(sys.argv[1])" "_site/$x"; done
+          # Source and documentation files must not be deployed.
+          for f in RESEARCH_NOTES.md README.md AGENTS.md _templates _plugins _posts _drafts scripts docker-compose.yaml Gemfile package.json; do
+            test ! -e "_site/$f" || { echo "Source file $f is in the site"; exit 1; }
+          done
+      - name: Check research note publication safety
+        # Builds a temporary copy with test notes and checks nothing unpublished leaks.
+        run: bash scripts/test-notes.sh
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5.0.0

@@ -49,10 +49,13 @@ author_profile: false
   </li>
 </ol>
 
-{% include blog-count.html %}{% if blog_count > 0 %}
-<h2 id="blog">Blog</h2>
-{% include post-list.html limit=3 %}
-<p class="section-more"><a href="{{ '/blog/' | relative_url }}">All posts</a> <span class="divider">|</span> <a href="https://www.youtube.com/@{{ site.author.youtube }}">Videos on YouTube</a></p>
+{% include notes-count.html %}{% if notes_count > 0 %}
+<h2 id="notes">Research Notes</h2>
+{% assign home_notes = site.posts | concat: site.external_posts | sort: "date" | reverse %}
+<ol class="note-list note-list--compact">
+{% for note in home_notes limit: site.data.notebook.homepage_limit %}{% include note-item.html note=note compact=true %}{% endfor %}
+</ol>
+<p class="section-more"><a href="{{ '/notes/' | relative_url }}">All research notes</a> <span class="divider">|</span> <a href="https://www.youtube.com/@{{ site.author.youtube }}">Videos on YouTube</a></p>
 {% endif %}
 
 <h2 id="experience">Experience</h2>

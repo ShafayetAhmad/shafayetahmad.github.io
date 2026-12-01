@@ -46,3 +46,22 @@ python3 scripts/make-cv-pdf.py
 Needs Playwright (`pip install playwright`, then
 `python3 -m playwright install chromium`). Set `CHROME` to use another
 Chromium-based browser.
+
+## `new-note.py`
+
+Creates a new research note in `_posts/` from a template in `_templates/notes/`, with `published: false`. Needs only Python 3.
+
+```
+python3 scripts/new-note.py "Note title" --type paper-review
+python3 scripts/new-note.py --list-types
+```
+
+## `test-notes.sh`
+
+Publication safety tests for the Research Notebook. Builds a temporary copy of the site with test notes and checks that nothing unpublished reaches any output file, and that invalid notes stop the build. GitHub Actions runs it on every pull request and push.
+
+```
+bash scripts/test-notes.sh
+```
+
+See `RESEARCH_NOTES.md` for how the notebook works.

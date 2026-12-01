@@ -180,7 +180,12 @@ exclude:
   - assets/js/vendor
   - AGENTS.md
   - README.md
+  - RESEARCH_NOTES.md
   - scripts
+  - test
+  - docker-compose.yaml
+  - Gemfile.lock
+  - package-lock.json
   - '*.ipynb'
   - CHANGELOG
   - Capfile
@@ -228,7 +233,8 @@ kramdown:
 
 # These settings control the types of collections used by the template
 collections:
-  # Posts published elsewhere (Medium). Listed with the blog posts; no pages are built for them.
+  # Articles published elsewhere (Medium, Hashnode). Listed in the Research Notebook
+  # with a link out; no pages are built for them. Like notes, they need `published: true`.
   external_posts:
     output: false
   teaching:
@@ -252,9 +258,13 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: post
-      permalink: /blog/:title/
+      layout: note
+      # Research notes live at /notes/<slug>/. The slug comes from the file
+      # name, or from a `slug` field, so it does not change with the title.
+      permalink: /notes/:title/
       author_profile: false
+      # Notes are plain Markdown: Liquid tags in them are shown, not run.
+      render_with_liquid: false
   # _pages
   - scope:
       path: ""
